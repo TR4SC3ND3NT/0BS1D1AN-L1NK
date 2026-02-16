@@ -1920,7 +1920,7 @@ function ObsidianGraph() {
 
       <header className="pointer-events-none absolute z-30" style={{ top: "calc(var(--safe-top) + var(--shell-gap))", left: "calc(var(--safe-left) + var(--shell-gap))", right: "calc(var(--safe-right) + var(--shell-gap))" }}>
         <div ref={topbarRef} className="obsidian-panel obsidian-topbar pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-3 sm:px-4">
-          <div className="min-w-0 pr-1">
+          <div className="min-w-0 flex-1 pr-1 sm:flex-none">
             <p className="text-xs uppercase tracking-[0.24em] text-zinc-300">{APP_NAME}</p>
             <p className="text-[11px] uppercase tracking-[0.14em] text-zinc-500">Investigative Link Analysis</p>
           </div>
@@ -1969,11 +1969,11 @@ function ObsidianGraph() {
 
           <button type="button" onClick={openPalette} className="obsidian-action-btn">
             <Command className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Command</span>
+            <span className="hidden md:inline">Command</span>
             <span className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">Ctrl+K</span>
           </button>
 
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ml-auto flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
             {isMobile ? (
               <button type="button" onClick={() => setToolsetDrawerOpen((value) => !value)} className="obsidian-action-btn">
                 <LayoutGrid className="h-3.5 w-3.5" />

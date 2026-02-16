@@ -2530,7 +2530,7 @@ function ObsidianGraph() {
         </div>
       ) : null}
 
-      <footer className="pointer-events-none absolute left-1/2 z-20 hidden -translate-x-1/2 md:block" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
+      <footer className="pointer-events-none absolute left-1/2 z-20 hidden -translate-x-1/2 lg:block" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
         <div className="obsidian-panel pointer-events-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-zinc-500 backdrop-blur-md">
           <Link2 className="h-3.5 w-3.5" />
           Right-click canvas or nodes for context actions

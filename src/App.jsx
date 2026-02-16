@@ -1833,14 +1833,14 @@ function ObsidianGraph() {
   }, []);
 
   const renderToolsetCards = (compactText = false) => (
-    <div className="space-y-2 overflow-y-auto pr-1">
+    <div className="space-y-2.5 overflow-y-auto pr-1">
       {Object.entries(ENTITY_META).map(([kind, meta]) => {
         const Icon = meta.icon;
 
         return (
-          <div key={kind} draggable onDragStart={(event) => onToolboxDragStart(event, kind)} className="obsidian-toolset-card group flex items-center justify-between rounded-xl border px-3 py-2.5 transition">
+          <div key={kind} draggable onDragStart={(event) => onToolboxDragStart(event, kind)} className="obsidian-toolset-card group flex min-h-14 items-center justify-between rounded-xl border px-3.5 py-3 transition">
             <div className="flex items-center gap-2.5">
-              <span className="obsidian-toolset-icon inline-flex h-8 w-8 items-center justify-center rounded-lg border text-[var(--text-primary)]">
+              <span className="obsidian-toolset-icon inline-flex h-9 w-9 items-center justify-center rounded-lg border text-[var(--text-primary)]">
                 <Icon className="h-4 w-4" />
               </span>
               <div>
@@ -1861,9 +1861,9 @@ function ObsidianGraph() {
         );
       })}
 
-      <div draggable onDragStart={(event) => onToolboxDragStart(event, "group")} className="obsidian-toolset-card group flex items-center justify-between rounded-xl border px-3 py-2.5 transition">
+      <div draggable onDragStart={(event) => onToolboxDragStart(event, "group")} className="obsidian-toolset-card group flex min-h-14 items-center justify-between rounded-xl border px-3.5 py-3 transition">
         <div className="flex items-center gap-2.5">
-          <span className="obsidian-toolset-icon inline-flex h-8 w-8 items-center justify-center rounded-lg border text-[var(--text-primary)]">
+          <span className="obsidian-toolset-icon inline-flex h-9 w-9 items-center justify-center rounded-lg border text-[var(--text-primary)]">
             <LayoutGrid className="h-4 w-4" />
           </span>
           <div>

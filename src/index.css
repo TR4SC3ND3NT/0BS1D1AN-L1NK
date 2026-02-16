@@ -310,13 +310,13 @@ body {
 .obsidian-flow .react-flow__controls {
   left: var(--flow-controls-left) !important;
   right: auto !important;
-  bottom: 12px !important;
+  bottom: calc(var(--safe-bottom) + 12px) !important;
   overflow: hidden;
 }
 
 .obsidian-flow .react-flow__minimap {
   right: var(--flow-minimap-right) !important;
-  bottom: 12px !important;
+  bottom: calc(var(--safe-bottom) + 12px) !important;
   overflow: hidden;
 }
 
@@ -508,7 +508,7 @@ select {
 @media (max-width: 1199px) {
   .obsidian-flow .react-flow__controls,
   .obsidian-flow .react-flow__minimap {
-    bottom: 10px !important;
+    bottom: calc(var(--safe-bottom) + 10px) !important;
   }
 }
 

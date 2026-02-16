@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/OBSIDIAN-LINK/',
+  base: '/0BS1D1AN-L1NK/',
 });

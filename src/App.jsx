@@ -2324,7 +2324,11 @@ function ObsidianGraph() {
 
       {paletteOpen ? (
         <div className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm" onClick={closePalette}>
-          <div className="obsidian-panel obsidian-modal mx-2 mt-24 rounded-2xl border p-3 shadow-[0_34px_110px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:mx-auto sm:w-[680px]" onClick={(event) => event.stopPropagation()}>
+          <div
+            className="obsidian-panel obsidian-modal mx-2 rounded-2xl border p-3 shadow-[0_34px_110px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:mx-auto sm:w-[680px]"
+            style={{ marginTop: `calc(var(--safe-top) + var(--shell-gap) + ${isMobile ? 52 : 72}px)` }}
+            onClick={(event) => event.stopPropagation()}
+          >
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input

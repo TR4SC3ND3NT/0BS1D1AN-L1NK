@@ -2062,7 +2062,7 @@ function ObsidianGraph() {
           <div className="absolute inset-0 bg-black/35 backdrop-blur-[1px]" />
           <aside
             className={cn(
-              "obsidian-panel obsidian-toolset obsidian-drawer-panel pointer-events-auto absolute left-2 w-[min(320px,calc(100vw-16px))] rounded-2xl border p-3",
+              "obsidian-panel obsidian-toolset obsidian-drawer-panel pointer-events-auto absolute left-2 w-[min(332px,calc(100vw-16px))] rounded-2xl border p-3 duration-300 ease-out",
               showMobileToolsetDrawer ? "translate-x-0" : "-translate-x-[108%]",
             )}
             style={{ left: "calc(var(--safe-left) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}
@@ -2084,7 +2084,7 @@ function ObsidianGraph() {
       <aside
         className={cn(
           "obsidian-panel obsidian-inspector absolute rounded-2xl border p-4 transition-transform duration-300",
-          isDesktop ? "z-30 translate-x-0" : "z-50 w-[min(360px,calc(100vw-16px))]",
+          isDesktop ? "z-30 translate-x-0" : "z-50 w-[min(372px,calc(100vw-16px))]",
           !isDesktop && (showInspectorPanel ? "translate-x-0" : "translate-x-[110%]"),
         )}
         style={isDesktop ? { right: "calc(var(--safe-right) + 16px)", top: floatingTop, bottom: desktopPanelBottom, width: `${DESKTOP_INSPECTOR_WIDTH}px` } : { right: "calc(var(--safe-right) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}

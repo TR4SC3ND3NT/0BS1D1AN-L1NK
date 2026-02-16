@@ -1940,12 +1940,18 @@ function ObsidianGraph() {
                   setSearchQuery(event.target.value);
                   setSearchPanelOpen(true);
                 }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setSearchPanelOpen(false);
+                    event.currentTarget.blur();
+                  }
+                }}
                 placeholder="Search by label, tag, or ID"
                 className="obsidian-input w-full rounded-xl border py-2.5 pl-9 pr-3 text-sm outline-none transition"
               />
 
               {searchPanelOpen && searchTerm ? (
-                <div className="obsidian-popup absolute left-0 right-0 top-[calc(100%+8px)] max-h-72 overflow-y-auto rounded-xl border p-1.5 backdrop-blur-xl">
+                <div className="obsidian-popup absolute left-0 right-0 top-[calc(100%+8px)] max-h-[min(320px,45vh)] overflow-y-auto rounded-xl border p-1.5 backdrop-blur-xl">
                   {searchResults.length ? (
                     searchResults.map((node) => (
                       <button

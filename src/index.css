@@ -29,6 +29,11 @@ body {
 }
 
 .obsidian-shell {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --shell-gap: 12px;
   --bg-0: #0b0b0c;
   --bg-1: #0e0f11;
   --bg-grid: rgba(255, 255, 255, 0.024);

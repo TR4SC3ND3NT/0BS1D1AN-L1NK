@@ -1774,9 +1774,13 @@ function ObsidianGraph() {
   const showInspectorDrawer = !isDesktop && inspectorDrawerOpen;
   const themeLabel = theme === "obsidian" ? "Obsidian" : "Ivory";
   const ThemeIcon = theme === "obsidian" ? Moon : Sun;
+  const shellGap = isMobile ? 8 : 12;
   const topBarOffset = topbarHeight + (isMobile ? 14 : 16);
   const flowControlsLeft = isDesktop ? 336 : isTablet ? 96 : 12;
   const flowMinimapRight = isDesktop ? 372 : 12;
+  const floatingTop = `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset}px)`;
+  const desktopPanelBottom = "calc(var(--safe-bottom) + 16px)";
+  const drawerBottom = "calc(var(--safe-bottom) + 8px)";
 
   const flowBackgroundColor = theme === "ivory" ? "rgba(15, 23, 42, 0.09)" : "rgba(255, 255, 255, 0.08)";
   const minimapMaskColor = theme === "ivory" ? "rgba(248, 250, 252, 0.72)" : "rgba(8, 8, 10, 0.45)";
@@ -1848,6 +1852,7 @@ function ObsidianGraph() {
         "--topbar-offset": `${topBarOffset}px`,
         "--flow-controls-left": `${flowControlsLeft}px`,
         "--flow-minimap-right": `${flowMinimapRight}px`,
+        "--shell-gap": `${shellGap}px`,
       }}
     >
       <div className="obsidian-background pointer-events-none absolute inset-0" />
@@ -1910,7 +1915,7 @@ function ObsidianGraph() {
         </ReactFlow>
       </div>
 
-      <header className="pointer-events-none absolute inset-x-2 top-2 z-30 sm:inset-x-3">
+      <header className="pointer-events-none absolute z-30" style={{ top: "calc(var(--safe-top) + var(--shell-gap))", left: "calc(var(--safe-left) + var(--shell-gap))", right: "calc(var(--safe-right) + var(--shell-gap))" }}>
         <div ref={topbarRef} className="obsidian-panel obsidian-topbar pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-3 sm:px-4">
           <div className="min-w-0 pr-1">
             <p className="text-xs uppercase tracking-[0.24em] text-zinc-300">{APP_NAME}</p>
@@ -2014,7 +2019,7 @@ function ObsidianGraph() {
       </header>
 
       {showDesktopToolset ? (
-        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute left-4 z-30 w-[300px] rounded-2xl border p-3" style={{ top: `${topBarOffset}px`, bottom: "16px" }}>
+        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 w-[300px] rounded-2xl border p-3" style={{ left: "calc(var(--safe-left) + 16px)", top: floatingTop, bottom: desktopPanelBottom }}>
           <div className="mb-3 rounded-lg border px-3 py-2">
             <span className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Node Toolset</span>
           </div>
@@ -2023,7 +2028,7 @@ function ObsidianGraph() {
       ) : null}
 
       {showTabletToolsetRail ? (
-        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute left-3 z-30 w-[74px] rounded-2xl border p-2" style={{ top: `${topBarOffset}px`, bottom: "16px" }}>
+        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 w-[74px] rounded-2xl border p-2" style={{ left: "calc(var(--safe-left) + 12px)", top: floatingTop, bottom: desktopPanelBottom }}>
           <div className="flex h-full flex-col gap-2 overflow-y-auto">
             {Object.entries(ENTITY_META).map(([kind, meta]) => {
               const Icon = meta.icon;
@@ -2057,7 +2062,7 @@ function ObsidianGraph() {
               "obsidian-panel obsidian-toolset obsidian-drawer-panel pointer-events-auto absolute left-2 w-[min(320px,calc(100vw-16px))] rounded-2xl border p-3",
               showMobileToolsetDrawer ? "translate-x-0" : "-translate-x-[108%]",
             )}
-            style={{ top: `${topBarOffset + 4}px`, bottom: "8px" }}
+            style={{ left: "calc(var(--safe-left) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between rounded-lg border px-3 py-2">
@@ -2076,10 +2081,10 @@ function ObsidianGraph() {
       <aside
         className={cn(
           "obsidian-panel obsidian-inspector absolute rounded-2xl border p-4 transition-transform duration-300",
-          isDesktop ? "right-4 z-30 w-[356px] translate-x-0" : "right-2 z-50 w-[min(360px,calc(100vw-16px))]",
+          isDesktop ? "z-30 w-[356px] translate-x-0" : "z-50 w-[min(360px,calc(100vw-16px))]",
           !isDesktop && (showInspectorPanel ? "translate-x-0" : "translate-x-[110%]"),
         )}
-        style={isDesktop ? { top: `${topBarOffset}px`, bottom: "16px" } : { top: `${topBarOffset + 4}px`, bottom: "8px" }}
+        style={isDesktop ? { right: "calc(var(--safe-right) + 16px)", top: floatingTop, bottom: desktopPanelBottom } : { right: "calc(var(--safe-right) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}
       >
         <div className="mb-4 border-b border-white/10 pb-4">
           <div className="flex items-start justify-between gap-3">
@@ -2478,7 +2483,7 @@ function ObsidianGraph() {
         </div>
       ) : null}
 
-      <footer className="pointer-events-none absolute bottom-3 left-1/2 z-20 hidden -translate-x-1/2 md:block">
+      <footer className="pointer-events-none absolute left-1/2 z-20 hidden -translate-x-1/2 md:block" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
         <div className="obsidian-panel pointer-events-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-zinc-500 backdrop-blur-md">
           <Link2 className="h-3.5 w-3.5" />
           Right-click canvas or nodes for context actions

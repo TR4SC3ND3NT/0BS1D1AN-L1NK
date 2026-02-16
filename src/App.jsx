@@ -2079,7 +2079,14 @@ function ObsidianGraph() {
         </div>
       ) : null}
 
-      {showInspectorDrawer ? <button type="button" className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px]" onClick={() => setInspectorDrawerOpen(false)} aria-label="Close inspector drawer" /> : null}
+      {!isDesktop ? (
+        <button
+          type="button"
+          className={cn("fixed inset-0 z-40 transition-opacity duration-300", showInspectorDrawer ? "pointer-events-auto bg-black/30 opacity-100 backdrop-blur-[1px]" : "pointer-events-none bg-black/0 opacity-0")}
+          onClick={() => setInspectorDrawerOpen(false)}
+          aria-label="Close inspector drawer"
+        />
+      ) : null}
 
       <aside
         className={cn(

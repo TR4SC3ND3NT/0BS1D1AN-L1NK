@@ -639,6 +639,7 @@ function ObsidianGraph() {
   const importInputRef = useRef(null);
   const searchInputRef = useRef(null);
   const topbarRef = useRef(null);
+  const layoutModeRef = useRef("desktop");
 
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
   const [nodes, setNodes] = useState([]);
@@ -689,6 +690,7 @@ function ObsidianGraph() {
   const isMobile = viewportWidth < MOBILE_BREAKPOINT;
   const isDesktop = viewportWidth >= DESKTOP_BREAKPOINT;
   const isTablet = !isMobile && !isDesktop;
+  const layoutMode = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth);
@@ -849,6 +851,16 @@ function ObsidianGraph() {
       setToolsetDrawerOpen(false);
     }
   }, [isDesktop, isTablet]);
+
+  useEffect(() => {
+    if (layoutModeRef.current === layoutMode) {
+      return;
+    }
+
+    layoutModeRef.current = layoutMode;
+    setContextMenu(null);
+    setSearchPanelOpen(false);
+  }, [layoutMode]);
 
   useEffect(() => {
     const onKeyDown = (event) => {

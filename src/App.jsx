@@ -524,7 +524,7 @@ const EntityNode = memo(function EntityNode({ data, selected }) {
         </div>
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.16em] text-zinc-400">{config.title}</p>
-          <p className="truncate font-mono text-[13px] text-zinc-100">{data.label || config.defaultLabel}</p>
+          <p className={cn("truncate text-[13px] text-zinc-100", data.kind === "person" ? "font-medium" : "font-mono")}>{data.label || config.defaultLabel}</p>
         </div>
       </div>
 
@@ -536,7 +536,7 @@ const EntityNode = memo(function EntityNode({ data, selected }) {
       <div className="mt-3 flex flex-wrap gap-1.5">
         {tags.length ? (
           tags.slice(0, 4).map((tag) => (
-            <span key={`${data.kind}-${tag}`} className="obsidian-tag rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide">
+            <span key={`${data.kind}-${tag}`} className="obsidian-tag rounded-md border px-2 py-0.5 text-[10px] uppercase tracking-wide">
               {tag}
             </span>
           ))
@@ -608,7 +608,7 @@ const RelationEdge = memo(function RelationEdge({ id, sourceX, sourceY, targetX,
             style={{
               transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
             }}
-            className={cn("obsidian-edge-label pointer-events-none absolute rounded-md border px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-md", selected && "obsidian-edge-label-selected")}
+            className={cn("obsidian-edge-label pointer-events-none absolute rounded-md border px-2 py-1 text-[10px] uppercase tracking-[0.12em] backdrop-blur-md", selected && "obsidian-edge-label-selected")}
           >
             {data.label}
           </div>

@@ -394,6 +394,15 @@ body {
   background: color-mix(in srgb, var(--surface-strong) 70%, transparent);
 }
 
+.obsidian-overlay {
+  background: rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(1px);
+}
+
+.obsidian-shell[data-theme="ivory"] .obsidian-overlay {
+  background: rgba(148, 163, 184, 0.22);
+}
+
 .obsidian-shell .text-zinc-100 {
   color: var(--text-primary) !important;
 }

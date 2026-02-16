@@ -2096,7 +2096,7 @@ function ObsidianGraph() {
           className={cn("fixed inset-0 z-40 transition-opacity duration-300", showMobileToolsetDrawer ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0")}
           onClick={() => setToolsetDrawerOpen(false)}
         >
-          <div className="absolute inset-0 bg-black/35 backdrop-blur-[1px]" />
+          <div className="obsidian-overlay absolute inset-0" />
           <aside
             className={cn(
               "obsidian-panel obsidian-toolset obsidian-drawer-panel pointer-events-auto absolute left-2 w-[min(332px,calc(100vw-16px))] rounded-2xl border p-3 duration-300 ease-out",
@@ -2119,7 +2119,7 @@ function ObsidianGraph() {
       {!isDesktop ? (
         <button
           type="button"
-          className={cn("fixed inset-0 z-40 transition-opacity duration-300", showInspectorDrawer ? "pointer-events-auto bg-black/30 opacity-100 backdrop-blur-[1px]" : "pointer-events-none bg-black/0 opacity-0")}
+          className={cn("obsidian-overlay fixed inset-0 z-40 transition-opacity duration-300", showInspectorDrawer ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0")}
           onClick={() => setInspectorDrawerOpen(false)}
           aria-label="Close inspector drawer"
         />

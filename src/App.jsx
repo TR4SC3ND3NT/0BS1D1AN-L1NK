@@ -2137,7 +2137,7 @@ function ObsidianGraph() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-400">Inspector</p>
-              <h2 className="mt-2 text-lg font-semibold text-zinc-100">{selectedNode ? selectedNode.data?.label || selectedNode.id : selectedEdge ? "Relationship" : "No Selection"}</h2>
+              <h2 className="mt-2 text-base font-semibold text-zinc-100 sm:text-lg">{selectedNode ? selectedNode.data?.label || selectedNode.id : selectedEdge ? "Relationship" : "No Selection"}</h2>
               <p className="mt-1 font-mono text-[11px] text-zinc-500">{selectedNode?.id || selectedEdge?.id || "Select a node or edge"}</p>
             </div>
             {!isDesktop ? (
@@ -2149,7 +2149,7 @@ function ObsidianGraph() {
         </div>
 
         {selectedNode ? (
-          <div className="h-[calc(100%-6.5rem)] space-y-4 overflow-y-auto pr-1">
+          <div className="h-[calc(100%-6.5rem)] space-y-5 overflow-y-auto pr-1">
             <div className="space-y-1.5">
               <p className="text-[11px] uppercase tracking-[0.15em] text-zinc-500">Type</p>
               <div className="obsidian-field rounded-lg border px-3 py-2 text-sm text-zinc-200">{selectedNode.type === "groupNode" ? "Group Cluster" : ENTITY_META[selectedNode.data?.kind]?.title || "Entity"}</div>
@@ -2254,7 +2254,7 @@ function ObsidianGraph() {
         ) : null}
 
         {selectedEdge ? (
-          <div className="h-[calc(100%-6.5rem)] space-y-4 overflow-y-auto pr-1">
+          <div className="h-[calc(100%-6.5rem)] space-y-5 overflow-y-auto pr-1">
             <div className="space-y-1.5">
               <p className="text-[11px] uppercase tracking-[0.15em] text-zinc-500">Endpoints</p>
               <div className="obsidian-field rounded-lg border px-3 py-2 font-mono text-xs text-zinc-300">

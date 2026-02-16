@@ -1992,9 +1992,9 @@ function ObsidianGraph() {
                         key={`search-${node.id}`}
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => focusNode(node.id)}
-                        className="obsidian-list-item mb-1 block w-full rounded-lg border border-transparent px-3 py-2 text-left transition"
+                        className="obsidian-list-item mb-1 block w-full rounded-lg border border-transparent px-3 py-2.5 text-left transition"
                       >
-                        <p className="truncate text-sm text-zinc-100">{node?.data?.label || node.id}</p>
+                        <p className="truncate text-sm font-medium text-zinc-100">{node?.data?.label || node.id}</p>
                         <p className="truncate font-mono text-[11px] text-zinc-500">{node.id}</p>
                       </button>
                     ))
@@ -2381,7 +2381,7 @@ function ObsidianGraph() {
                     onClick={() => executeCommandItem(item)}
                     className={cn("obsidian-list-item mb-1 block w-full rounded-lg border px-3 py-2.5 text-left transition", index === paletteIndex ? "border-white/20 bg-white/[0.08]" : "border-transparent")}
                   >
-                    <p className="text-sm text-zinc-100">{item.label}</p>
+                    <p className="text-sm font-medium text-zinc-100">{item.label}</p>
                     <p className="mt-0.5 text-xs text-zinc-500">{item.description}</p>
                   </button>
                 ))

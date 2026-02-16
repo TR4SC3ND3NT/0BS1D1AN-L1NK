@@ -59,6 +59,10 @@ body {
   --selection-bg: rgba(255, 255, 255, 0.05);
   --scroll-thumb: rgba(212, 212, 216, 0.36);
   --scroll-track: rgba(24, 24, 27, 0.55);
+  --radius-panel: 1rem;
+  --radius-card: 0.875rem;
+  --radius-field: 0.75rem;
+  --radius-chip: 0.625rem;
 
   color: var(--text-primary);
   background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
@@ -145,6 +149,7 @@ body {
   border-color: var(--border-soft);
   box-shadow: var(--panel-shadow);
   backdrop-filter: blur(20px);
+  border-radius: var(--radius-panel);
 }
 
 .obsidian-topbar {
@@ -158,6 +163,7 @@ body {
 .obsidian-toolset-card {
   border-color: var(--border-soft);
   background: var(--surface-strong);
+  border-radius: var(--radius-card);
 }
 
 .obsidian-toolset-card:hover {
@@ -174,6 +180,7 @@ body {
 .obsidian-close-btn {
   border-color: var(--border-soft);
   background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
+  border-radius: var(--radius-chip);
 }
 
 .obsidian-toolset-add:hover,
@@ -188,6 +195,7 @@ body {
   border-color: var(--border-soft);
   background: var(--surface-strong);
   color: var(--text-primary);
+  border-radius: var(--radius-field);
 }
 
 .obsidian-input:focus {
@@ -216,6 +224,7 @@ body {
   border-color: var(--border-soft);
   background: color-mix(in srgb, var(--surface-card) 72%, transparent);
   color: var(--text-secondary);
+  border-radius: var(--radius-chip);
 }
 
 .obsidian-edge-label-selected {
@@ -226,6 +235,7 @@ body {
 .group-node {
   border-color: var(--border-soft);
   background: var(--glass-bg);
+  border-radius: var(--radius-panel);
 }
 
 .obsidian-node-selected {
@@ -325,7 +335,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  border-radius: 0.62rem;
+  border-radius: var(--radius-chip);
   border: 1px solid var(--border-soft);
   background: var(--surface-strong);
   padding: 0.5rem 0.7rem;
@@ -364,7 +374,7 @@ body {
   width: 100%;
   align-items: center;
   gap: 0.55rem;
-  border-radius: 0.55rem;
+  border-radius: var(--radius-chip);
   border: 1px solid transparent;
   padding: 0.55rem 0.6rem;
   font-size: 0.74rem;
@@ -397,6 +407,10 @@ body {
 .obsidian-overlay {
   background: rgba(0, 0, 0, 0.32);
   backdrop-filter: blur(1px);
+}
+
+.obsidian-list-item {
+  border-radius: var(--radius-card);
 }
 
 .obsidian-shell[data-theme="ivory"] .obsidian-overlay {

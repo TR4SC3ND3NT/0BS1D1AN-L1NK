@@ -1806,12 +1806,14 @@ function ObsidianGraph() {
   const showMobileToolsetDrawer = isMobile && toolsetDrawerOpen;
   const showInspectorPanel = isDesktop || inspectorDrawerOpen;
   const showInspectorDrawer = !isDesktop && inspectorDrawerOpen;
+  const mobileToolsetOpen = isMobile && toolsetDrawerOpen;
+  const nonDesktopInspectorOpen = !isDesktop && inspectorDrawerOpen;
   const themeLabel = theme === "obsidian" ? "Obsidian" : "Ivory";
   const ThemeIcon = theme === "obsidian" ? Moon : Sun;
   const shellGap = isMobile ? 8 : 12;
   const topBarOffset = topbarHeight + (isMobile ? 14 : 16);
-  const flowControlsLeft = isDesktop ? DESKTOP_TOOLSET_WIDTH + 52 : isTablet ? TABLET_TOOLSET_WIDTH + 22 : 12;
-  const flowMinimapRight = isDesktop ? DESKTOP_INSPECTOR_WIDTH + 38 : 12;
+  const flowControlsLeft = isDesktop ? DESKTOP_TOOLSET_WIDTH + 52 : isTablet ? TABLET_TOOLSET_WIDTH + 22 : mobileToolsetOpen ? 224 : 12;
+  const flowMinimapRight = isDesktop ? DESKTOP_INSPECTOR_WIDTH + 38 : nonDesktopInspectorOpen ? 224 : 12;
   const floatingTop = `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset}px)`;
   const desktopPanelBottom = "calc(var(--safe-bottom) + 16px)";
   const drawerBottom = "calc(var(--safe-bottom) + 8px)";

@@ -909,6 +909,16 @@ function ObsidianGraph() {
     setInspectorDrawerOpen(false);
   }, [paletteOpen]);
 
+  useEffect(() => {
+    const dismissContextMenu = () => setContextMenu(null);
+    window.addEventListener("resize", dismissContextMenu);
+    window.addEventListener("blur", dismissContextMenu);
+    return () => {
+      window.removeEventListener("resize", dismissContextMenu);
+      window.removeEventListener("blur", dismissContextMenu);
+    };
+  }, []);
+
   const collapsedGroupIds = useMemo(() => new Set(nodes.filter((node) => node.type === "groupNode" && node?.data?.collapsed).map((groupNode) => groupNode.id)), [nodes]);
 
   const hiddenEntityIds = useMemo(() => {

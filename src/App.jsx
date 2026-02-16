@@ -28,6 +28,9 @@ const THEME_STORAGE_KEY = "ob_link_theme";
 const HISTORY_LIMIT = 100;
 const MOBILE_BREAKPOINT = 768;
 const DESKTOP_BREAKPOINT = 1200;
+const DESKTOP_TOOLSET_WIDTH = 300;
+const TABLET_TOOLSET_WIDTH = 74;
+const DESKTOP_INSPECTOR_WIDTH = 356;
 
 const ENTITY_META = {
   person: {
@@ -1776,8 +1779,8 @@ function ObsidianGraph() {
   const ThemeIcon = theme === "obsidian" ? Moon : Sun;
   const shellGap = isMobile ? 8 : 12;
   const topBarOffset = topbarHeight + (isMobile ? 14 : 16);
-  const flowControlsLeft = isDesktop ? 336 : isTablet ? 96 : 12;
-  const flowMinimapRight = isDesktop ? 372 : 12;
+  const flowControlsLeft = isDesktop ? DESKTOP_TOOLSET_WIDTH + 52 : isTablet ? TABLET_TOOLSET_WIDTH + 22 : 12;
+  const flowMinimapRight = isDesktop ? DESKTOP_INSPECTOR_WIDTH + 38 : 12;
   const floatingTop = `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset}px)`;
   const desktopPanelBottom = "calc(var(--safe-bottom) + 16px)";
   const drawerBottom = "calc(var(--safe-bottom) + 8px)";
@@ -2019,7 +2022,7 @@ function ObsidianGraph() {
       </header>
 
       {showDesktopToolset ? (
-        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 w-[300px] rounded-2xl border p-3" style={{ left: "calc(var(--safe-left) + 16px)", top: floatingTop, bottom: desktopPanelBottom }}>
+        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 rounded-2xl border p-3" style={{ left: "calc(var(--safe-left) + 16px)", top: floatingTop, bottom: desktopPanelBottom, width: `${DESKTOP_TOOLSET_WIDTH}px` }}>
           <div className="mb-3 rounded-lg border px-3 py-2">
             <span className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Node Toolset</span>
           </div>
@@ -2028,7 +2031,7 @@ function ObsidianGraph() {
       ) : null}
 
       {showTabletToolsetRail ? (
-        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 w-[74px] rounded-2xl border p-2" style={{ left: "calc(var(--safe-left) + 12px)", top: floatingTop, bottom: desktopPanelBottom }}>
+        <aside className="obsidian-panel obsidian-toolset pointer-events-auto absolute z-30 rounded-2xl border p-2" style={{ left: "calc(var(--safe-left) + 12px)", top: floatingTop, bottom: desktopPanelBottom, width: `${TABLET_TOOLSET_WIDTH}px` }}>
           <div className="flex h-full flex-col gap-2 overflow-y-auto">
             {Object.entries(ENTITY_META).map(([kind, meta]) => {
               const Icon = meta.icon;
@@ -2081,10 +2084,10 @@ function ObsidianGraph() {
       <aside
         className={cn(
           "obsidian-panel obsidian-inspector absolute rounded-2xl border p-4 transition-transform duration-300",
-          isDesktop ? "z-30 w-[356px] translate-x-0" : "z-50 w-[min(360px,calc(100vw-16px))]",
+          isDesktop ? "z-30 translate-x-0" : "z-50 w-[min(360px,calc(100vw-16px))]",
           !isDesktop && (showInspectorPanel ? "translate-x-0" : "translate-x-[110%]"),
         )}
-        style={isDesktop ? { right: "calc(var(--safe-right) + 16px)", top: floatingTop, bottom: desktopPanelBottom } : { right: "calc(var(--safe-right) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}
+        style={isDesktop ? { right: "calc(var(--safe-right) + 16px)", top: floatingTop, bottom: desktopPanelBottom, width: `${DESKTOP_INSPECTOR_WIDTH}px` } : { right: "calc(var(--safe-right) + 8px)", top: `calc(var(--safe-top) + var(--shell-gap) + ${topBarOffset + 4}px)`, bottom: drawerBottom }}
       >
         <div className="mb-4 border-b border-white/10 pb-4">
           <div className="flex items-start justify-between gap-3">

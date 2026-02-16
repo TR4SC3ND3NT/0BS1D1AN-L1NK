@@ -513,6 +513,16 @@ select {
 }
 
 @media (max-width: 767px) {
+  .obsidian-topbar {
+    row-gap: 0.45rem;
+  }
+
+  .obsidian-topbar .obsidian-action-btn {
+    padding: 0.44rem 0.58rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
   .obsidian-flow .react-flow__controls {
     left: 12px !important;
   }

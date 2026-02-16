@@ -654,8 +654,12 @@ function ObsidianGraph() {
     if (typeof window === "undefined") {
       return "obsidian";
     }
-    const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return storedTheme === "ivory" ? "ivory" : "obsidian";
+    try {
+      const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      return storedTheme === "ivory" ? "ivory" : "obsidian";
+    } catch {
+      return "obsidian";
+    }
   });
   const [toolsetDrawerOpen, setToolsetDrawerOpen] = useState(false);
   const [inspectorDrawerOpen, setInspectorDrawerOpen] = useState(false);
@@ -728,7 +732,12 @@ function ObsidianGraph() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    document.documentElement.style.colorScheme = theme === "ivory" ? "light" : "dark";
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // localStorage can be unavailable in private or restricted contexts.
+    }
   }, [theme]);
 
   const syncHistoryState = useCallback(() => {

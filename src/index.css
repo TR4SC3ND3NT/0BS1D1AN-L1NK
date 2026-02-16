@@ -66,6 +66,9 @@ body {
 
   color: var(--text-primary);
   background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  transition:
+    background 280ms ease,
+    color 220ms ease;
 }
 
 .obsidian-shell[data-theme="ivory"] {
@@ -109,6 +112,7 @@ body {
     36px 36px;
   background-position: center;
   opacity: 0.72;
+  transition: opacity 260ms ease;
 }
 
 .obsidian-background::before {
@@ -116,6 +120,7 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 52% 40%, transparent 0%, rgba(0, 0, 0, 0.28) 100%);
+  transition: background 260ms ease;
 }
 
 .obsidian-shell[data-theme="ivory"] .obsidian-background::before {

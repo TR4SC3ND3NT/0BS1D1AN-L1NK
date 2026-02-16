@@ -635,6 +635,7 @@ function ObsidianGraph() {
   const paletteInputRef = useRef(null);
   const importInputRef = useRef(null);
   const searchInputRef = useRef(null);
+  const topbarRef = useRef(null);
 
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
   const [nodes, setNodes] = useState([]);
@@ -657,6 +658,7 @@ function ObsidianGraph() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchPanelOpen, setSearchPanelOpen] = useState(false);
+  const [topbarHeight, setTopbarHeight] = useState(76);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
@@ -689,6 +691,34 @@ function ObsidianGraph() {
     const onResize = () => setViewportWidth(window.innerWidth);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    const topbarElement = topbarRef.current;
+    if (!topbarElement) {
+      return undefined;
+    }
+
+    const updateTopbarHeight = () => {
+      const nextHeight = Math.ceil(topbarElement.getBoundingClientRect().height);
+      if (nextHeight > 0) {
+        setTopbarHeight(nextHeight);
+      }
+    };
+
+    updateTopbarHeight();
+
+    let resizeObserver;
+    if (typeof window.ResizeObserver === "function") {
+      resizeObserver = new ResizeObserver(updateTopbarHeight);
+      resizeObserver.observe(topbarElement);
+    }
+
+    window.addEventListener("resize", updateTopbarHeight);
+    return () => {
+      window.removeEventListener("resize", updateTopbarHeight);
+      resizeObserver?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -1744,7 +1774,7 @@ function ObsidianGraph() {
   const showInspectorDrawer = !isDesktop && inspectorDrawerOpen;
   const themeLabel = theme === "obsidian" ? "Obsidian" : "Ivory";
   const ThemeIcon = theme === "obsidian" ? Moon : Sun;
-  const topBarOffset = isMobile ? 134 : isTablet ? 120 : 94;
+  const topBarOffset = topbarHeight + (isMobile ? 14 : 16);
   const flowControlsLeft = isDesktop ? 336 : isTablet ? 96 : 12;
   const flowMinimapRight = isDesktop ? 372 : 12;
 
@@ -1881,7 +1911,7 @@ function ObsidianGraph() {
       </div>
 
       <header className="pointer-events-none absolute inset-x-2 top-2 z-30 sm:inset-x-3">
-        <div className="obsidian-panel obsidian-topbar pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-3 sm:px-4">
+        <div ref={topbarRef} className="obsidian-panel obsidian-topbar pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-3 sm:px-4">
           <div className="min-w-0 pr-1">
             <p className="text-xs uppercase tracking-[0.24em] text-zinc-300">{APP_NAME}</p>
             <p className="text-[11px] uppercase tracking-[0.14em] text-zinc-500">Investigative Link Analysis</p>

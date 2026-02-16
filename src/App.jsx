@@ -182,7 +182,7 @@ const isKind = (value) => Object.prototype.hasOwnProperty.call(ENTITY_META, valu
 
 const markerEnd = (theme = "obsidian") => ({
   type: MarkerType.ArrowClosed,
-  color: theme === "ivory" ? "rgba(15, 23, 42, 0.36)" : "rgba(229, 231, 235, 0.4)",
+  color: theme === "ivory" ? "rgba(15, 23, 42, 0.42)" : "rgba(229, 231, 235, 0.38)",
 });
 
 const normalizeNode = (node) => {
@@ -1816,8 +1816,8 @@ function ObsidianGraph() {
   const desktopPanelBottom = "calc(var(--safe-bottom) + 16px)";
   const drawerBottom = "calc(var(--safe-bottom) + 8px)";
 
-  const flowBackgroundColor = theme === "ivory" ? "rgba(15, 23, 42, 0.09)" : "rgba(255, 255, 255, 0.08)";
-  const minimapMaskColor = theme === "ivory" ? "rgba(248, 250, 252, 0.72)" : "rgba(8, 8, 10, 0.45)";
+  const flowBackgroundColor = theme === "ivory" ? "rgba(15, 23, 42, 0.085)" : "rgba(255, 255, 255, 0.075)";
+  const minimapMaskColor = theme === "ivory" ? "rgba(248, 250, 252, 0.74)" : "rgba(8, 8, 10, 0.5)";
   const minimapNodeColor = useCallback(
     (node) => {
       if (theme === "ivory") {
